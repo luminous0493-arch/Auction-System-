@@ -45,3 +45,6 @@
 pip install -r requirements.txt
 # 启动 FastAPI 服务
 uvicorn main:app --reload
+
+## 📂 项目演示与文档
+<./拍卖网站PPT.pdf>
