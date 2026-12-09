@@ -47,4 +47,5 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 ## 📂 项目演示与文档
-(<./拍卖网站PPT.pdf>)
+
+👉 [点击此处下载项目详细介绍 PPT](<./拍卖网站PPT.pdf>)
