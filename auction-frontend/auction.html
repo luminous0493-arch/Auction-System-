@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>热门拍卖品</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* 空状态样式 - 保持原设计 */
+        .empty-state {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .empty-state h2 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .empty-state p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .publish-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .publish-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        /* 拍卖品网格 */
+        .auctions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* 拍卖卡片样式 */
+        .auction-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .auction-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .auction-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #667eea;
+            position: relative;
+        }
+
+        .auction-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .auction-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff4757;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .auction-content {
+            padding: 20px;
+        }
+
+        .auction-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .auction-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff6b35;
+        }
+
+        .original-price {
+            font-size: 1rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .auction-info {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .info-item i {
+            color: #667eea;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 70%; /* 根据出价次数动态调整 */
+            border-radius: 3px;
+        }
+
+        .time-left {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        .time-left.urgent {
+            background: #fff5f5;
+            color: #ff4757;
+            font-weight: 600;
+        }
+
+        .bid-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .bid-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* 分页样式 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .page-btn {
+            background: white;
+            border: 2px solid #e0e0e0;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .page-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .page-btn:hover:not(.active) {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        /* 加载动画 */
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .auctions-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+        }
+    </style>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>🔥 热门拍卖品</h1>
+            <p>发现独特商品，竞拍你的心头好</p>
+        </div>
+
+        <!-- 空状态（初始显示） -->
+        <div class="empty-state" id="empty-state">
+            <h2>拍卖场还空着呢</h2>
+            <p>成为第一个发布拍卖品的人，开启你的拍卖之旅</p>
+            <button class="publish-btn" id="publish-btn">
+                <i class="fas fa-gavel"></i> 发布我的第一个拍卖品
+            </button>
+        </div>
+
+        <!-- 加载状态 -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            正在加载拍卖品...
+        </div>
+
+        <!-- 拍卖品网格 -->
+        <div class="auctions-grid" id="auctions-grid"></div>
+
+        <!-- 分页 -->
+        <div class="pagination" id="pagination" style="display: none;">
+            <!-- 页码按钮会通过JS动态生成 -->
+        </div>
+    </div>
+
+    <script>
+        // API配置
+        const API_BASE = 'http://localhost:8000/api';
+        let currentPage = 1;
+        const pageSize = 4;
+
+        // DOM元素
+        const emptyState = document.getElementById('empty-state');
+        const loading = document.getElementById('loading');
+        const auctionsGrid = document.getElementById('auctions-grid');
+        const pagination = document.getElementById('pagination');
+        const publishBtn = document.getElementById('publish-btn');
+
+        // 页面加载时获取数据
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchAuctions(currentPage);
+        });
+
+        // 发布按钮点击事件
+        publishBtn.addEventListener('click', () => {
+            alert('发布功能开发中...');
+        });
+
+        // 获取拍卖品数据
+        async function fetchAuctions(page = 1) {
+            try {
+                // 显示加载状态
+                loading.style.display = 'block';
+                emptyState.style.display = 'none';
+                auctionsGrid.innerHTML = '';
+                pagination.style.display = 'none';
+
+                const url = `${API_BASE}/items?status=active&limit=${pageSize}&page=${page}`;
+                console.log('正在请求:', url);
+
+                const response = await fetch(url);
+                if (!response.ok) throw new Error(`HTTP错误: ${response.status}`);
+
+                const result = await response.json();
+                console.log('获取的数据:', result);
+
+                if (result.success && result.data && result.data.length > 0) {
+                    // 隐藏加载状态和空状态
+                    loading.style.display = 'none';
+                    emptyState.style.display = 'none';
+
+                    // 显示拍卖品
+                    displayAuctions(result.data);
+
+                    // 显示分页
+                    if (result.pagination && result.pagination.totalPages > 1) {
+                        displayPagination(result.pagination);
+                    }
+                } else {
+                    // 没有数据，显示空状态
+                    loading.style.display = 'none';
+                    emptyState.style.display = 'block';
+                }
+
+            } catch (error) {
+                console.error('获取数据失败:', error);
+                loading.innerHTML = `
+                    <div style="color: #ff4757;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                        <h3>加载失败</h3>
+                        <p>${error.message}</p>
+                        <button onclick="location.reload()" style="margin-top: 20px; padding: 10px 20px; background: white; border: none; border-radius: 5px; cursor: pointer;">
+                            重新加载
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // 显示拍卖品卡片
+        function displayAuctions(items) {
+            auctionsGrid.innerHTML = '';
+
+            items.forEach(item => {
+                // 计算剩余时间
+                const endTime = new Date(item.endTime);
+                const now = new Date();
+                const timeLeft = endTime - now;
+                const hoursLeft = Math.floor(timeLeft / (1000 * 60 * 60));
+                const minutesLeft = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+
+                // 计算进度（基于出价次数，假设最多20次为100%）
+                const progress = Math.min((item.bids / 20) * 100, 100);
+
+                // 生成卡片HTML
+                const card = document.createElement('div');
+                card.className = 'auction-card';
+                card.innerHTML = `
+                    <div class="auction-image">
+                        <div class="auction-badge">${item.category === 'electronics' ? '电子产品' : item.category}</div>
+                        <i class="fas fa-${getItemIcon(item.category)}"></i>
+                        <!-- 实际项目中，这里应该用img标签显示图片 -->
+                        <!-- <img src="${item.image}" alt="${item.title}"> -->
+                    </div>
+                    <div class="auction-content">
+                        <h3 class="auction-title">${item.title}</h3>
+
+                        <div class="auction-price">
+                            <div>
+                                <div class="current-price">¥${item.currentBid || item.price}</div>
+                                <div class="original-price">起拍价: ¥${item.price}</div>
+                            </div>
+                        </div>
+
+                        <div class="auction-info">
+                            <div class="info-item">
+                                <i class="fas fa-gavel"></i>
+                                <span>${item.bids} 次出价</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-eye"></i>
+                                <span>${item.viewCount} 浏览</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+
+                        <div class="info-item" style="margin-bottom: 10px;">
+                            <i class="fas fa-user"></i>
+                            <span>卖家: ${item.seller}</span>
+                        </div>
+
+                        <div class="time-left ${hoursLeft < 24 ? 'urgent' : ''}">
+                            <i class="fas fa-clock"></i>
+                            ${hoursLeft > 0
+                                ? `剩余 ${hoursLeft}小时${minutesLeft}分钟`
+                                : '拍卖已结束'}
+                        </div>
+
+                        <button class="bid-btn" onclick="placeBid(${item.id})">
+                            <i class="fas fa-hand-point-up"></i> 立即出价
+                        </button>
+                    </div>
+                `;
+
+                auctionsGrid.appendChild(card);
+            });
+        }
+
+        // 根据分类获取图标
+        function getItemIcon(category) {
+            const icons = {
+                'electronics': 'mobile-alt',
+                'gaming': 'gamepad',
+                'art': 'palette',
+                'fashion': 'tshirt',
+                'book': 'book',
+                'default': 'gavel'
+            };
+            return icons[category] || icons.default;
+        }
+
+        // 显示分页
+        function displayPagination(paginationInfo) {
+            pagination.style.display = 'flex';
+            pagination.innerHTML = '';
+
+            const { totalPages, page: currentPage } = paginationInfo;
+
+            // 上一页按钮
+            if (currentPage > 1) {
+                const prevBtn = document.createElement('button');
+                prevBtn.className = 'page-btn';
+                prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i> 上一页';
+                prevBtn.onclick = () => fetchAuctions(currentPage - 1);
+                pagination.appendChild(prevBtn);
+            }
+
+            // 页码按钮
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.onclick = () => fetchAuctions(i);
+                pagination.appendChild(pageBtn);
+            }
+
+            // 下一页按钮
+            if (currentPage < totalPages) {
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'page-btn';
+                nextBtn.innerHTML = '下一页 <i class="fas fa-chevron-right"></i>';
+                nextBtn.onclick = () => fetchAuctions(currentPage + 1);
+                pagination.appendChild(nextBtn);
+            }
+        }
+
+        // 出价函数
+        function placeBid(itemId) {
+            const bidAmount = prompt(`请输入对商品 #${itemId} 的出价金额:`);
+            if (bidAmount && !isNaN(bidAmount)) {
+                alert(`成功出价 ¥${bidAmount}！`);
+                // 这里可以添加实际的出价API调用
+            }
+        }
+
+        // 模拟数据（如果API暂时不可用，可以取消注释来测试样式）
+        /*
+        const mockData = {
+            success: true,
+            data: [
+                {
+                    id: 1,
+                    title: "iPhone 15 Pro",
+                    price: 3500,
+                    currentBid: 3800,
+                    status: "active",
+                    category: "electronics",
+                    image: "/images/iphone.jpg",
+                    bids: 12,
+                    endTime: "2026-01-25T14:00:00Z",
+                    seller: "张三",
+                    viewCount: 156
+                },
+                // ... 其他数据
+            ],
+            pagination: {
+                total: 8,
+                page: 1,
+                pageSize: 4,
+                totalPages: 2
+            }
+        };
+        */
+    </script>
+</body>
+</html>

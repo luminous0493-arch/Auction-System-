@@ -1,0 +1,243 @@
+.card {
+  @include card;
+}
+
+.card-hover {
+  @include card-hover;
+}
+
+.card-header {
+  @include flex-between;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.card-title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-body {
+  padding: var(--spacing-lg);
+}
+
+.card-footer {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-light);
+  border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
+}
+
+.btn {
+  @include button;
+}
+
+.btn-primary {
+  @include button-primary;
+}
+
+.btn-secondary {
+  @include button-secondary;
+}
+
+.btn-outline {
+  @include button-outline;
+}
+
+.btn-sm {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-sm);
+}
+
+.btn-lg {
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: var(--font-size-lg);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-group {
+  display: flex;
+  gap: var(--spacing-sm);
+
+  .btn {
+    flex: 1;
+  }
+}
+
+.input {
+  @include input;
+}
+
+.input-group {
+  display: flex;
+  gap: var(--spacing-sm);
+
+  .input {
+    flex: 1;
+  }
+}
+
+.textarea {
+  @include input;
+  min-height: 120px;
+  resize: vertical;
+}
+
+.select {
+  @include input;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23636e72' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--spacing-md) center;
+  padding-right: calc(var(--spacing-md) * 2.5);
+}
+
+.badge {
+  @include badge;
+}
+
+.badge-primary {
+  @include badge-primary;
+}
+
+.badge-success {
+  @include badge-success;
+}
+
+.badge-warning {
+  @include badge-warning;
+}
+
+.badge-danger {
+  @include badge-danger;
+}
+
+.badge-info {
+  @include badge-info;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--border-radius-full);
+  overflow: hidden;
+  background: var(--bg-tertiary);
+  @include flex-center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.avatar-sm {
+  width: 32px;
+  height: 32px;
+}
+
+.avatar-lg {
+  width: 64px;
+  height: 64px;
+}
+
+.avatar-xl {
+  width: 96px;
+  height: 96px;
+}
+
+.tag {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--bg-tertiary);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-right: var(--spacing-xs);
+  margin-bottom: var(--spacing-xs);
+}
+
+.price {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.price-sm {
+  font-size: var(--font-size-lg);
+}
+
+.price-lg {
+  font-size: var(--font-size-2xl);
+}
+
+.countdown {
+  @include flex-center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--danger-color);
+}
+
+.countdown-item {
+  background: var(--danger-color);
+  color: var(--text-white);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  min-width: 32px;
+  text-align: center;
+}
+
+.status {
+  @include badge;
+}
+
+.status-pending {
+  @include badge-warning;
+}
+
+.status-active {
+  @include badge-success;
+}
+
+.status-ended {
+  @include badge-info;
+}
+
+.status-cancelled {
+  @include badge-danger;
+}
+
+.loading {
+  @include flex-center;
+  padding: var(--spacing-3xl);
+}
+
+.empty {
+  @include flex-center;
+  flex-direction: column;
+  padding: var(--spacing-3xl);
+  text-align: center;
+  color: var(--text-secondary);
+
+  .empty-icon {
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--spacing-md);
+    opacity: 0.5;
+  }
+
+  .empty-text {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .empty-hint {
+    font-size: var(--font-size-sm);
+    color: var(--text-light);
+  }
+}

@@ -1,0 +1,377 @@
+@mixin fade-in($duration: 0.3s, $delay: 0s) {
+  opacity: 0;
+  animation: fadeIn $duration ease-out $delay forwards;
+}
+
+@mixin fade-out($duration: 0.3s, $delay: 0s) {
+  opacity: 1;
+  animation: fadeOut $duration ease-in $delay forwards;
+}
+
+@mixin slide-in-up($duration: 0.3s, $delay: 0s, $distance: 30px) {
+  opacity: 0;
+  transform: translateY($distance);
+  animation: slideInUp $duration cubic-bezier(0.25, 0.8, 0.25, 1) $delay forwards;
+}
+
+@mixin slide-in-down($duration: 0.3s, $delay: 0s, $distance: 30px) {
+  opacity: 0;
+  transform: translateY(-$distance);
+  animation: slideInDown $duration cubic-bezier(0.25, 0.8, 0.25, 1) $delay forwards;
+}
+
+@mixin slide-in-left($duration: 0.3s, $delay: 0s, $distance: 30px) {
+  opacity: 0;
+  transform: translateX(-$distance);
+  animation: slideInLeft $duration cubic-bezier(0.25, 0.8, 0.25, 1) $delay forwards;
+}
+
+@mixin slide-in-right($duration: 0.3s, $delay: 0s, $distance: 30px) {
+  opacity: 0;
+  transform: translateX($distance);
+  animation: slideInRight $duration cubic-bezier(0.25, 0.8, 0.25, 1) $delay forwards;
+}
+
+@mixin scale-in($duration: 0.3s, $delay: 0s, $from: 0.9) {
+  opacity: 0;
+  transform: scale($from);
+  animation: scaleIn $duration cubic-bezier(0.25, 0.8, 0.25, 1) $delay forwards;
+}
+
+@mixin bounce-in($duration: 0.5s, $delay: 0s) {
+  opacity: 0;
+  animation: bounceIn $duration cubic-bezier(0.68, -0.55, 0.265, 1.55) $delay forwards;
+}
+
+@mixin rotate-in($duration: 0.5s, $delay: 0s) {
+  opacity: 0;
+  animation: rotateIn $duration ease-out $delay forwards;
+}
+
+@mixin flip-in($duration: 0.5s, $delay: 0s) {
+  opacity: 0;
+  animation: flipIn $duration ease-out $delay forwards;
+}
+
+@mixin pulse($duration: 2s, $delay: 0s) {
+  animation: pulse $duration ease-in-out $delay infinite;
+}
+
+@mixin shake($duration: 0.5s, $delay: 0s) {
+  animation: shake $duration ease-in-out $delay;
+}
+
+@mixin wiggle($duration: 0.5s, $delay: 0s) {
+  animation: wiggle $duration ease-in-out $delay;
+}
+
+@mixin float($duration: 3s, $delay: 0s) {
+  animation: float $duration ease-in-out $delay infinite;
+}
+
+@mixin glow($duration: 2s, $delay: 0s, $color: var(--primary-color)) {
+  animation: glow $duration ease-in-out $delay infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-180deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes flipIn {
+  from {
+    opacity: 0;
+    transform: perspective(400px) rotateY(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(400px) rotateY(0deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-10px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--primary-color);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--primary-color), 0 0 30px var(--primary-color);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-fade-in {
+  @include fade-in();
+}
+
+.animate-fade-out {
+  @include fade-out();
+}
+
+.animate-slide-up {
+  @include slide-in-up();
+}
+
+.animate-slide-down {
+  @include slide-in-down();
+}
+
+.animate-slide-left {
+  @include slide-in-left();
+}
+
+.animate-slide-right {
+  @include slide-in-right();
+}
+
+.animate-scale-in {
+  @include scale-in();
+}
+
+.animate-bounce-in {
+  @include bounce-in();
+}
+
+.animate-rotate-in {
+  @include rotate-in();
+}
+
+.animate-flip-in {
+  @include flip-in();
+}
+
+.animate-pulse {
+  @include pulse();
+}
+
+.animate-shake {
+  @include shake();
+}
+
+.animate-wiggle {
+  @include wiggle();
+}
+
+.animate-float {
+  @include float();
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-slow {
+  animation-duration: 1.5s;
+}
+
+.animate-medium {
+  animation-duration: 1s;
+}
+
+.animate-fast {
+  animation-duration: 0.5s;
+}
+
+.animate-delay-100 {
+  animation-delay: 0.1s;
+}
+
+.animate-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animate-delay-300 {
+  animation-delay: 0.3s;
+}
+
+.animate-delay-500 {
+  animation-delay: 0.5s;
+}
+
+.animate-delay-1000 {
+  animation-delay: 1s;
+}
